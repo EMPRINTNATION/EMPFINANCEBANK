@@ -1,8 +1,11 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import Header from "../Components/Header";
 import axios from "axios";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/16/solid";
 
 export default function Register() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
 
   const [loading, setLoading] = useState(false);
 
@@ -28,7 +31,7 @@ export default function Register() {
     confirmPassword: "",
     dob: "",
     gender: "",
-  })
+  });
 
   const [msg, setMsg] = useState("");
   const [statusCode, setStatuscode] = useState("");
@@ -41,7 +44,7 @@ export default function Register() {
         "http://localhost:8000/api/register",
         formData
       );
-  
+
       console.log(response);
       setErrors({});
       setMsg(response.data.message);
@@ -54,12 +57,12 @@ export default function Register() {
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   const handleInput = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     console.log(formData);
-  }
+  };
 
   return (
     <>
@@ -199,8 +202,14 @@ export default function Register() {
 
           {/* Password */}
           <div className="relative z-0 w-full mb-5 group">
+            <span
+              className="h-6 w-6 absolute top-3 right-3 cursor-pointer"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+            </span>
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               name="password"
               id="password"
               className={`block py-2.5 px-0 w-full text-sm text-black-900 bg-transparent border-0 border-b-2 appearance-none dark:text-black  dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer ${
@@ -220,8 +229,14 @@ export default function Register() {
 
           {/* Cofirm Password */}
           <div className="relative z-0 w-full mb-5 group">
+            <span
+              className="h-6 w-6 absolute top-3 right-3 cursor-pointer"
+              onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+            >
+              {showPasswordConfirm ? <EyeSlashIcon /> : <EyeIcon />}
+            </span>
             <input
-              type="password"
+              type={showPasswordConfirm ? "text" : "password"}
               name="confirmPassword"
               id="confirmPassword"
               className={`block py-2.5 px-0 w-full text-sm text-black-900 bg-transparent border-0 border-b-2 appearance-none dark:text-black  dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer ${

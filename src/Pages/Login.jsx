@@ -1,37 +1,43 @@
 import React, { useState } from "react";
 import Header from "../Components/Header";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
+import { EyeIcon, EyeSlashIcon } from "@heroicons/react/16/solid";
 
 export default function Login() {
-    const [email, setEmail] = useState("");
-    const [password, setpassword] = useState("");
-    const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const response = await axios.post('http://localhost:8000/api/login',{
-                email: email,
-                password: password,
-            })
-            console.log(response);
-            if (response.status === 200) {
-                console.log("Login Successful");
-                const token = response.data.token;
-                const user = response.data.user;
-                localStorage.setItem("token", token);
-                localStorage.setItem("user", JSON.stringify(user));
-            }
-        } catch (error) {
-            console.log(error);
-            setError(error.response.data.error);
-        }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post("http://localhost:8000/api/login", {
+        email: email,
+        password: password,
+      });
+      console.log(response);
+      if (response.status === 200) {
+        console.log("Login Successful");
+        const token = response.data.token;
+        const user = response.data.user;
+        localStorage.setItem("token", token);
+        localStorage.setItem("user", JSON.stringify(user));
+        navigate("/dashboard");
+      }
+    } catch (error) {
+      console.log(error);
+      setError(error.response.data.error);
     }
+  };
   return (
     <>
-      <Header/>
-      <main className="container mt-20">
-        <section className="bg-gray-50 dark:bg-gray-900">
+      <Header />
+      <main className="container mt-0 max-w-full items-center justify-center min-h-screen bg-gradient-to-b">
+        <form className="bg-gray-50 dark:bg-gray-900">
           <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
             <a
               href="#"
@@ -39,17 +45,21 @@ export default function Login() {
             >
               <img
                 className="w-8 h-8 mr-2"
-                src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/logo.svg"
+                src={
+                  logo ||
+                  "https://flowbite.s3.amazonaws.com/blocks/marketing-ui/logo.svg"
+                }
                 alt="logo"
               />
-              Flowbite
+              Login
             </a>
             <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
               <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                 <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
                   Sign in to your account
                 </h1>
-                <form className="space-y-4 md:space-y-6" action="#">
+                <form className="space-y-4 md:space-y-6" action="post">
+                  {/* Email Address */}
                   <div>
                     <label
                       for="email"
@@ -68,15 +78,14 @@ export default function Login() {
                       required
                     />
                   </div>
+
+                  {/* Password */}
                   <div>
-                    <label
-                      for="password"
-                      className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                    >
-                      Password
-                    </label>
+                    <span className="h-6 w-6 absolute top-3 right-3 cursor-pointer" onClick={()=> setShowPassword (!showPassword)}>
+                      {showPassword ? <EyeSlashIcon/> : <EyeIcon/>}
+                    </span>
                     <input
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       name="password"
                       id="password"
                       onChange={(e) => setPassword(e.target.value)}
@@ -85,6 +94,12 @@ export default function Login() {
                       value={password}
                       required
                     />
+                    <label
+                      for="password"
+                      className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      Password
+                    </label>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-start">
@@ -118,7 +133,7 @@ export default function Login() {
                     onClick={handleSubmit}
                     className="w-full text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                   >
-                    Sign in
+                    Login
                   </button>
                   <p className="text-sm font-light text-gray-500 dark:text-gray-400">
                     Don’t have an account yet?{" "}
@@ -133,7 +148,7 @@ export default function Login() {
               </div>
             </div>
           </div>
-        </section>
+        </form>
       </main>
     </>
   );

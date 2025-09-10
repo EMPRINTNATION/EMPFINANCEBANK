@@ -2,15 +2,16 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function ProtectedRoute({cmp}) {
-    const navigate = useNavigate();
-    const token = localStorage.getItem("token");
-    console.log(token);
-    // if (!token) {
-    //     navigate("/");
-    // }
+    // const navigate = useNavigate();
+    // useEffect(() => {
+    //     const token = localStorage.getItem('token')
+    //     if(!token) {
+    //       navigate("/");
+    //     }
+    // }, [navigate]);    
   return (
     <>
-        {token ? cmp : navigate("/")}
+        {cmp}
     </>
   )
 }

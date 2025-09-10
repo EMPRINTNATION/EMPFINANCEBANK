@@ -1,4 +1,3 @@
-// import { useState } from "react";
 // import './App.css'
 import Header from './Components/Header';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -15,16 +14,16 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home/>} />
-          <Route path="/login" element={<Login/>} />
-          <Route path="/register" element={<Register/>} />
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path=
-        <Routes/>
+          {/* <Route path="/dashboard" element={<ProtectedRoute cmp={<Dashboard />}/>} /> */}
+        </Routes>
       </BrowserRouter>
-        <Header/>
+        {/* <Header/> */}
     </>
-  )
+  );
 }
 
 export default App;

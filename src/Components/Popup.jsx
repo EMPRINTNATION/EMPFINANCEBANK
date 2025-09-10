@@ -1,6 +1,6 @@
-import React from 'react'
+import React from "react";
 
-export default function Popup({message}) {
+export default function Popup({ message }) {
   return (
     <>
       <button
